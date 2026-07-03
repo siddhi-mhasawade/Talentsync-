@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Employee Search</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <header>
+        <h1>TalentSync</h1>
+        <p class="tag">Syncing employees’ skills with projects.</p>
+    </header>
+
+    <main>
+        {% block content %}{% endblock %}
+    </main>
+
+    {% include 'hr_login_modal.html' %}
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+
+    <footer class="site-footer">
+        Developed by Siddhi Mhasawade
+    </footer>
+</body>
+</html>

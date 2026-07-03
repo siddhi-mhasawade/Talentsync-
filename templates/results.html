@@ -1,0 +1,76 @@
+{% extends "layout.html" %}
+{% block content %}
+
+<div class="results-container">
+    <a href="{{ url_for('index') }}" class="back-btn">← New search</a>
+    <h2>Results for "{{ keyword }}"</h2>
+
+    <div class="search-container">
+        <form method="POST" action="{{ url_for('search') }}">
+            <input type="text" name="skill" placeholder="Enter a skill to search..." required>
+            <button type="submit">Search</button>
+        </form>
+        {% if session.get('hr_logged_in') %}
+            <button id="hrLogoutBtn">HR Logout</button>
+        {% endif %}
+    </div>
+    
+    {% for block in results %}
+        <section class="skill-block">
+            <h3>{{ block.skill_name }}</h3>
+            <div class="panel">
+                <h4>Employees with this skill</h4>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Name</th>
+                            <th>Level</th>
+                            <th>Availability</th>
+                            {% if session.get('hr_logged_in') %}
+                                <th>Email</th>
+                                <th>Phone</th>
+                            {% else %}
+                                <th>Action</th>
+                            {% endif %}
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for emp in block.employees %}
+                        <tr>
+                            <td>{{ emp.name }}</td>
+                            <td>{{ emp.skill_level }}</td>
+                            <td>{{ emp.availability }}</td>
+
+                            {% if session.get('hr_logged_in') %}
+                                <td>{{ emp.email }}</td>
+                                <td>{{ emp.phone }}</td>
+                            {% else %}
+                                <td><button class="view-details" data-emp="{{ emp.emp_id }}">View Details</button></td>
+                            {% endif %}
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="panel">
+                <h4>Projects requiring this skill</h4>
+                {% for p in block.projects %}
+                    <div class="project">
+                        <strong>{{ loop.index }}. {{ p.project_name }} (Req Level: {{ p.required_level }})</strong>
+                        {% if p.matches %}
+                            <ul>
+                                {% for m in p.matches %}
+                                    <li>{{ m.name }} (Level {{ m.level }})</li>
+                                {% endfor %}
+                            </ul>
+                        {% else %}
+                            <div>No employees meet the required level.</div>
+                        {% endif %}
+                    </div>
+                {% endfor %}
+            </div>
+        </section>
+    {% endfor %}
+</div>
+{% endblock %}
